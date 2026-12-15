@@ -122,6 +122,25 @@
         </div>
       {%- endif -%}
     </slider-component>
+    {%- if show_mobile_slider or show_desktop_slider -%}
+      <script>
+        (function () {
+          var slider = document.getElementById('Slider-{{ section.id }}');
+          if (!slider || !('IntersectionObserver' in window)) return;
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                entry.target.inert = !entry.isIntersecting;
+              });
+            },
+            { root: slider }
+          );
+          slider.querySelectorAll('.slider__slide').forEach(function (slide) {
+            observer.observe(slide);
+          });
+        })();
+      </script>
+    {%- endif -%}
 
     {%- if section.settings.show_view_all and more_in_collection -%}
       <div class="center collection__view-all">
