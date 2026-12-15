@@ -1,6 +1,13 @@
 {%- comment -%} Accessibility fixes by ADA & SEO Guard. Rendered at the end of every page layout. {%- endcomment -%}
 <style>
-  a.full-unstyled-link:focus-visible {
+  a.full-unstyled-link:focus-visible,
+  .card__heading a.full-unstyled-link:focus-visible {
+    outline: 0.2rem solid currentColor !important;
+    outline-offset: 0.3rem !important;
+    text-decoration: underline !important;
+    text-underline-offset: 0.3rem;
+  }
+  .card__heading a.full-unstyled-link:focus-visible::after {
     outline: 0.2rem solid currentColor !important;
     outline-offset: 0.3rem !important;
   }
