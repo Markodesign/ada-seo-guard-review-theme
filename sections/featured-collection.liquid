@@ -122,6 +122,42 @@
         </div>
       {%- endif -%}
     </slider-component>
+    {%- if show_mobile_slider or show_desktop_slider -%}
+      <script>
+        (function () {
+          var slider = document.getElementById('Slider-{{ section.id }}');
+          if (!slider) return;
+          var slides = slider.querySelectorAll('.slider__slide');
+          var update = function () {
+            var sr = slider.getBoundingClientRect();
+            slides.forEach(function (slide) {
+              var r = slide.getBoundingClientRect();
+              var visible =
+                sr.width > 0 &&
+                r.width > 0 &&
+                r.right > sr.left + 1 &&
+                r.left < sr.right - 1 &&
+                r.bottom > sr.top &&
+                r.top < sr.bottom;
+              slide.inert = !visible;
+            });
+          };
+          update();
+          slider.addEventListener('scroll', update, { passive: true });
+          window.addEventListener('resize', update);
+          window.addEventListener('load', update);
+          if ('ResizeObserver' in window) {
+            new ResizeObserver(update).observe(slider);
+          }
+          if ('IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(update, { root: slider });
+            slides.forEach(function (slide) {
+              observer.observe(slide);
+            });
+          }
+        })();
+      </script>
+    {%- endif -%}
 
     <script>
       (function () {

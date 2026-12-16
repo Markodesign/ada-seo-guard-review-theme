@@ -19,6 +19,12 @@
 {% endcomment %}
 
 {{ 'component-rating.css' | asset_url | stylesheet_tag }}
+<style>
+  .card__badge .badge.color-accent-2 {
+    background-color: #1f7a72;
+    color: #ffffff;
+  }
+</style>
 
 {%- if card_product and card_product != empty -%}
   {%- liquid
