@@ -129,7 +129,18 @@
         if (!list) return;
         function syncCardLinks() {
           list.querySelectorAll('.card__heading a.full-unstyled-link[href]').forEach(function (link) {
-            if (link.getClientRects().length === 0) {
+            var rect = link.getBoundingClientRect();
+            var style = window.getComputedStyle(link);
+            var hidden =
+              link.getClientRects().length === 0 ||
+              rect.width === 0 ||
+              rect.height === 0 ||
+              style.visibility === 'hidden' ||
+              style.display === 'none' ||
+              (link.closest('[hidden], [inert]') !== null) ||
+              (typeof link.checkVisibility === 'function' &&
+                !link.checkVisibility({ visibilityProperty: true }));
+            if (hidden) {
               link.setAttribute('tabindex', '-1');
             } else if (link.getAttribute('tabindex') === '-1') {
               link.removeAttribute('tabindex');
@@ -139,6 +150,8 @@
         syncCardLinks();
         window.addEventListener('resize', syncCardLinks);
         window.addEventListener('load', syncCardLinks);
+        document.addEventListener('DOMContentLoaded', syncCardLinks);
+        setTimeout(syncCardLinks, 500);
       })();
     </script>
 
